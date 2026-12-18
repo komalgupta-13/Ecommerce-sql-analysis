@@ -11,17 +11,6 @@ customer retention, and segmentation.
 spending based on completed orders rather than a predictive CLV model.
 - Reproducible Analysis Window: Churn detection in Q18 uses a fixed reference date (DATE '2026-12-31')
 via an analysis_params CTE so results remain deterministic whenever the project is executed.
-## Repository Structure
-ecommerce-sql-analysis/
-├── README.md # Project documentation, metric definitions, and setup guide
-├── schema.sql # DDL script with PK/FK/CHECK constraints and B-Tree indexes
-├── insert_data.sql # Set-based synthetic data generator (1,000 orders)
-├── analysis_queries.sql # 19 analytical queries + reporting View + EXPLAIN ANALYZE
-├── business_questions.md # Detailed breakdown of business problems and SQL logic
-├── insights.md # Executive summary of key data findings & recommendations
-├── er_diagram.png # Entity-Relationship Diagram
-└── screenshots/ # Query result & EXPLAIN ANALYZE screenshots from pgAdmin
- └── explain_analyze.png # Captured execution plan output for vw_customer_sales_summary
 ## Database Schema & Optimization
 - 5 Normalized Tables: Customers, Products, Orders, Order_Items, and Payments.
 - Data Integrity: Enforced via PRIMARY KEY, FOREIGN KEY (with ON DELETE CASCADE), UNIQUE, NOT NULL, and
